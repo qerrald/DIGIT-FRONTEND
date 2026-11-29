@@ -1,0 +1,150 @@
+/* ==========================================================================
+   TK Telkom Mojokerto — Design Tokens (Rich Telkom Crimson Heritage)
+   Palette: Telkom Crimson + Sunlit Marigold + Eucalyptus Green + Petrol Slate
+   Ground: Warm Porcelain & Soft Rose-Ivory (Never Sterile Flat White, Never AI Slop)
+   ========================================================================== */
+
+:root {
+  /* === Surfaces (Warm Porcelain & Soft Tinted Neutrals) === */
+  --bg-canvas: #FAF7F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4ECEA;
+  --bg-stone: #F3EFEA;
+  --bg-hover: #EFE4E2;
+  --bg-scrim: rgba(34, 15, 18, 0.52);
+
+  /* === Deep Telkom Ruby Sidebar & Editorial Dark Surfaces === */
+  --side-bg-top: #A31620;
+  --side-bg-mid: #861119;
+  --side-bg-bot: #690C13;
+  --dark-plum: #2A1417;
+  --dark-ink: #1C1717;
+
+  /* === Borders (Warm Rose-Stone Hairlines) === */
+  --border-hairline: #EAE0DE;
+  --border-strong: #D7C6C3;
+
+  /* === Typography Ink (WCAG AA/AAA Verified) === */
+  --ink-primary: #1E1818;
+  --ink-secondary: #5B4E4F;
+  --ink-muted: #7C6E70;
+  --ink-on-brand: #FFFFFF;
+
+  /* === Telkom Schools Brand Crimson === */
+  --brand-primary: #C81D25;
+  --brand-hover: #A6151C;
+  --brand-active: #871016;
+  --brand-deep: #7B0F16;
+  --brand-tint: #FDEEEF;
+  --brand-soft: #FFF5F5;
+  --brand-border: #F3C4C7;
+  --brand-ring: rgba(200, 29, 37, 0.18);
+
+  /* === Harmonious Kindergarten Companion Tones (Anti-Slop, Zero Violet!) === */
+  --sun-ink: #A15C07;
+  --sun-bg: #FEF6E4;
+  --sun-border: #F6D89B;
+
+  --leaf-ink: #15734E;
+  --leaf-bg: #EAF8F1;
+  --leaf-border: #BFE8D4;
+
+  --petrol-ink: #17526E;
+  --petrol-bg: #EDF5F9;
+  --petrol-border: #C4DCE8;
+
+  /* === Semantic Status (Always Paired with Icon + Text) === */
+  --status-ok-ink: #15734E;
+  --status-ok-bg: #EAF8F1;
+  --status-ok-border: #BFE8D4;
+
+  --status-warn-ink: #A15C07;
+  --status-warn-bg: #FEF6E4;
+  --status-warn-border: #F6D89B;
+
+  --status-danger-ink: #B42318;
+  --status-danger-bg: #FEF0EF;
+  --status-danger-border: #F5C2BE;
+
+  --status-neutral-ink: #475569;
+  --status-neutral-bg: #F1F5F9;
+  --status-neutral-border: #D9E2EC;
+
+  /* === 7 Developmental Aspect Dots === */
+  --aspect-agama: #0F766E;
+  --aspect-agama-bg: #EAF9F7;
+  --aspect-kognitif: #1D4ED8;
+  --aspect-kognitif-bg: #EDF3FF;
+  --aspect-bahasa: #C81D25;
+  --aspect-bahasa-bg: #FDEEEF;
+  --aspect-motorik-kasar: #C26A09;
+  --aspect-motorik-kasar-bg: #FEF5E4;
+  --aspect-motorik-halus: #4D7C0F;
+  --aspect-motorik-halus-bg: #F1FAE6;
+  --aspect-sosial: #BE185D;
+  --aspect-sosial-bg: #FDF1F7;
+  --aspect-seni: #C2410C;
+  --aspect-seni-bg: #FFF2EA;
+
+  /* === Typography === */
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display: clamp(1.75rem, 3vw, 2.65rem);
+  --text-h1: clamp(1.375rem, 1.8vw, 1.75rem);
+  --text-h2: 1.125rem;
+  --text-h3: 1rem;
+  --text-metric: clamp(1.5rem, 2vw, 1.85rem);
+  --text-body: 0.9375rem;
+  --text-input: 1rem;
+  --text-ui: 0.875rem;
+  --text-meta: 0.8125rem;
+
+  /* === Spacing Scale (4/8px Rhythm) === */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+
+  /* === Radius (One Soft-Tactile Family) === */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-full: 9999px;
+
+  /* === Elevation === */
+  --shadow-none: none;
+  --shadow-card: 0 2px 10px rgba(74, 24, 29, 0.035);
+  --shadow-hover: 0 10px 24px rgba(74, 24, 29, 0.08);
+  --shadow-overlay: 0 20px 48px rgba(34, 15, 18, 0.18);
+
+  /* === Layout Shell Dimensions === */
+  --sidebar-w: 256px;
+  --topbar-h: 64px;
+  --topbar-h-mobile: 56px;
+  --bottom-nav-h: 64px;
+  --content-max: 1280px;
+
+  /* === Motion === */
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 90ms;
+  --dur-out: 120ms;
+  --dur-in: 150ms;
+  --dur-panel: 220ms;
+  --dur-photo: 450ms;
+
+  /* === Z-Index Scale === */
+  --z-topbar: 20;
+  --z-bottom-nav: 30;
+  --z-scrim: 40;
+  --z-drawer: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+}

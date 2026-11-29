@@ -1,0 +1,75 @@
+/* ==========================================================================
+   TK Telkom Mojokerto — Official A4 Print Stylesheet (Rapor Semester & Laporan Umum)
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 11pt;
+  }
+
+  #sidebar,
+  .topbar,
+  #bottom-nav,
+  .drawer-scrim,
+  #modal-root,
+  #toast,
+  .skip-link,
+  .no-print,
+  .toolbar,
+  .tabs,
+  .review-sidebar,
+  .review-decision-bar {
+    display: none !important;
+  }
+
+  #app,
+  .main,
+  .review-workspace {
+    display: block !important;
+  }
+
+  #content {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .card,
+  .report-card,
+  .table-wrap,
+  .metric-ledger {
+    box-shadow: none !important;
+    border-color: #D4D4D4 !important;
+  }
+
+  .report-card {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .report-section,
+  .report-chart-wrap,
+  .report-timeline-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-chart {
+    min-width: 0 !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+}

@@ -2,45 +2,33 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kegiatan | DIGIT TK Telkom Mojokerto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F4">
+  <title>Kegiatan | TK Telkom Mojokerto</title>
   <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="kegiatan" data-roles="2,4">
-  <!-- Selaras dengan dokumen: DFD/P-SPEC proses 5.1 Input Kegiatan; tabel ERD: activities -->
+  <!-- Selaras DFD/P-SPEC proses 5.1 Input Kegiatan; tabel ERD: activities -->
   <div id="app">
-    <aside id="sidebar">
-      <img src="assets/logo.png" alt="Logo TK Telkom Mojokerto" class="side-logo">
-      <nav id="menu">
-        <a href="#" data-home data-page="dashboard">Beranda</a>
-        <a href="kelola-akun.html" data-page="akun" data-roles="1">Kelola Akun</a>
-        <a href="data-siswa.html" data-page="siswa" data-roles="1,2,4">Data Siswa</a>
-        <a href="perkembangan.html" data-page="perkembangan" data-roles="2,3,4">Perkembangan</a>
-        <a href="absensi.html" data-page="absensi" data-roles="2,3,4">Absensi</a>
-        <a href="kegiatan.html" data-page="kegiatan" data-roles="2,4">Kegiatan</a>
-        <a href="portofolio.html" data-page="portofolio" data-roles="2,3,4">Portofolio</a>
-        <a href="laporan-guru.html" data-page="laporan-guru" data-roles="2">Laporan Siswa</a>
-        <a href="laporan-ortu.html" data-page="laporan-ortu" data-roles="3">Laporan Anak</a>
-        <a href="verifikasi-laporan.html" data-page="verifikasi-laporan" data-roles="4">Verifikasi Laporan</a>
-        <a href="laporan.html" data-page="laporan" data-roles="4">Laporan</a>
-      </nav>
-    </aside>
+    <aside id="sidebar"></aside>
     <div class="main">
-      <header class="topbar">
-        <button id="menu-btn" class="btn ghost sm" aria-label="Menu">&#9776;</button>
-        <h2>Kegiatan</h2>
-        <div class="me"><span id="me-name"></span><button id="logout" class="btn ghost sm">Keluar</button></div>
-      </header>
+      <header class="topbar"><h2>Kegiatan</h2></header>
       <main id="content">
-        <div class="head">
-          <p class="muted">Kegiatan sekolah sebagai wadah dokumentasi dan portofolio.</p>
-          <button id="btn-tambah" class="btn guru-only">+ Kegiatan baru</button>
+        <div class="page-header">
+          <div class="page-header-copy">
+            <h1>Kegiatan pembelajaran</h1>
+            <p>Agenda kelas dan sekolah sebagai wadah dokumentasi serta portofolio karya murid.</p>
+          </div>
+          <div class="page-header-actions guru-only">
+            <button type="button" id="btn-tambah" class="btn">+ Kegiatan baru</button>
+          </div>
         </div>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Deskripsi</th><th>Dibuat oleh</th><th>Foto siswa</th><th>Karya</th><th class="guru-only">Aksi</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table></div>
+
+        <div class="activity-list" id="rows"></div>
       </main>
     </div>
   </div>

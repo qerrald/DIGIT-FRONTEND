@@ -2,51 +2,86 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard Orang Tua | DIGIT TK Telkom Mojokerto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F7F4">
+  <title>Beranda Orang Tua | TK Telkom Mojokerto</title>
   <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="dashboard" data-roles="3">
-  <!-- Selaras dengan dokumen: DFD/P-SPEC proses 3.3, 4.3, 5.4 (lihat data anak); tabel ERD: student_guardians -->
+  <!-- Selaras DFD/P-SPEC proses 3.3, 4.3, 5.4 (lihat data anak); tabel ERD: student_guardians -->
   <div id="app">
-    <aside id="sidebar">
-      <img src="assets/logo.png" alt="Logo TK Telkom Mojokerto" class="side-logo">
-      <nav id="menu">
-        <a href="#" data-home data-page="dashboard">Beranda</a>
-        <a href="kelola-akun.html" data-page="akun" data-roles="1">Kelola Akun</a>
-        <a href="data-siswa.html" data-page="siswa" data-roles="1,2,4">Data Siswa</a>
-        <a href="perkembangan.html" data-page="perkembangan" data-roles="2,3,4">Perkembangan</a>
-        <a href="absensi.html" data-page="absensi" data-roles="2,3,4">Absensi</a>
-        <a href="kegiatan.html" data-page="kegiatan" data-roles="2,4">Kegiatan</a>
-        <a href="portofolio.html" data-page="portofolio" data-roles="2,3,4">Portofolio</a>
-        <a href="laporan-guru.html" data-page="laporan-guru" data-roles="2">Laporan Siswa</a>
-        <a href="laporan-ortu.html" data-page="laporan-ortu" data-roles="3">Laporan Anak</a>
-        <a href="verifikasi-laporan.html" data-page="verifikasi-laporan" data-roles="4">Verifikasi Laporan</a>
-        <a href="laporan.html" data-page="laporan" data-roles="4">Laporan</a>
-      </nav>
-    </aside>
+    <aside id="sidebar"></aside>
     <div class="main">
-      <header class="topbar">
-        <button id="menu-btn" class="btn ghost sm" aria-label="Menu">&#9776;</button>
-        <h2>Dashboard Orang Tua</h2>
-        <div class="me"><span id="me-name"></span><button id="logout" class="btn ghost sm">Keluar</button></div>
-      </header>
+      <header class="topbar"><h2>Beranda Orang Tua</h2></header>
       <main id="content">
-        <div class="banner"><h2>Hai, <span id="nama"></span>!</h2><p>Pantau perkembangan, kehadiran, dan karya anak Anda.</p>
-          <div class="shortcuts"><a class="btn line" href="perkembangan.html">Lihat Perkembangan</a><a class="btn line" href="absensi.html">Lihat Absensi</a><a class="btn line" href="portofolio.html">Lihat Portofolio</a><a class="btn line" href="laporan-ortu.html">Lihat Laporan</a></div></div>
-        <div class="card"><h3>Kartu Identitas Anak</h3><div id="anak-kartu" class="cards"></div></div>
-        <div class="card"><h3>Anak saya</h3><div id="anak"></div></div>
-        <div class="stats">
-          <div class="stat"><b id="n-dev">0</b><span>Catatan perkembangan</span></div>
-          <div class="stat"><b id="n-att">0</b><span>Catatan kehadiran</span></div>
-          <div class="stat"><b id="n-karya">0</b><span>Karya anak</span></div>
+        <div class="page-header is-hero role-ortu">
+          <div class="page-header-copy">
+            <span class="role-kicker"><span class="dot" aria-hidden="true"></span>Portal Orang Tua · TK Telkom Mojokerto</span>
+            <h1>Halo, <span id="nama"></span></h1>
+            <p id="sub-greeting"></p>
+          </div>
         </div>
-        <div class="two">
-          <div class="card"><h3>Kehadiran</h3><div class="donut-wrap"><div class="donut" id="donut"><div>0%</div></div><div class="legend" id="legend"></div></div></div>
-          <div class="card"><h3>Catatan per aspek</h3><div class="bars" id="bars"></div></div>
+
+        <div id="child-switcher" class="child-pills" hidden></div>
+
+        <div id="student-pass"></div>
+
+        <section class="metric-ledger cols-3" aria-label="Ringkasan perkembangan anak">
+          <a class="metric-cell" href="absensi.html">
+            <span class="metric-label">Kehadiran</span>
+            <b class="metric-value" id="n-hadir-pct">0%</b>
+            <span class="metric-sub" id="n-att-sub">0 catatan kehadiran</span>
+          </a>
+          <a class="metric-cell" href="perkembangan.html">
+            <span class="metric-label">Catatan perkembangan</span>
+            <b class="metric-value" id="n-dev">0</b>
+            <span class="metric-sub">Disetujui kepala sekolah</span>
+          </a>
+          <a class="metric-cell" href="portofolio.html">
+            <span class="metric-label">Karya portofolio</span>
+            <b class="metric-value" id="n-karya">0</b>
+            <span class="metric-sub">Dokumentasi belajar</span>
+          </a>
+        </section>
+
+        <section class="card" id="karya-section">
+          <div class="card-head">
+            <h2>Karya terbaru anak</h2>
+            <a class="card-link" href="portofolio.html">Lihat semua karya</a>
+          </div>
+          <div id="karya-sorotan"></div>
+        </section>
+
+        <div class="split-7-5">
+          <section class="card">
+            <div class="card-head">
+              <h2>Catatan perkembangan terbaru</h2>
+              <a class="card-link" href="perkembangan.html">Lihat semua</a>
+            </div>
+            <div class="feed" id="terbaru"></div>
+          </section>
+
+          <div class="stack">
+            <section class="card">
+              <div class="card-head">
+                <h2>Rekap kehadiran</h2>
+                <a class="card-link" href="absensi.html">Riwayat</a>
+              </div>
+              <div id="donut-host"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Catatan per aspek</h2>
+              </div>
+              <div id="bars"></div>
+            </section>
+          </div>
         </div>
-        <div class="card"><h3>Perkembangan terbaru</h3><div class="feed" id="terbaru"></div></div>
       </main>
     </div>
   </div>

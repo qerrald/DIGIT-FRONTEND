@@ -2,41 +2,418 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Masuk | DIGIT TK Telkom Mojokerto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="TK Telkom Mojokerto — platform pencatatan perkembangan tujuh aspek, absensi harian, portofolio karya, dan rapor semester murid TK.">
+  <meta name="theme-color" content="#92121A">
+  <title>TK Telkom Mojokerto — Monitoring Perkembangan & Portofolio Murid</title>
   <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
-<body>
-  <!-- Selaras dengan dokumen: DFD/P-SPEC proses 1.1 Login dan 1.2 Validasi Hak Akses; tabel ERD: users, roles -->
-  <section class="login">
-    <div class="login-hero">
-      <img src="assets/logo.png" alt="Logo TK Telkom Mojokerto" class="logo">
-      <h1>Pantau tumbuh kembang anak, <em>satu tempat.</em></h1>
-      <p>Web monitoring perkembangan dan portofolio murid TK Telkom Mojokerto.</p>
-    </div>
-    <form id="login-form" class="login-box" autocomplete="off">
-      <h2>Selamat datang</h2>
-      <p class="muted">Masuk dengan username atau email.</p>
-      <div id="login-ok" class="ok-note" hidden></div>
-      <div id="login-error" class="alert" hidden></div>
-      <label>Username atau email <input id="username" required></label>
-      <label>Kata sandi <input id="password" type="password" required></label>
-      <label id="parent-role-wrap" hidden>Status Anda sebagai orang tua
-        <select id="parent-relationship"><option value="">Pilih status</option><option value="father">Ayah</option><option value="mother">Ibu</option><option value="guardian">Wali</option></select>
-      </label>
-      <button class="btn" type="submit">Masuk</button>
-      <p class="switch">Belum punya akun? <a href="daftar.html">Daftar</a></p>
-      <div class="demo">
-        <b>Akun contoh (klik untuk mengisi):</b>
-        <button type="button" data-fill="admin">Admin</button>
-        <button type="button" data-fill="guru">Guru</button>
-        <button type="button" data-fill="ortu">Orang Tua</button>
-        <button type="button" data-fill="kepsek">Kepala Sekolah</button>
+<body class="lp-body">
+  <a class="skip-link" href="#utama">Lewati ke konten utama</a>
+
+  <!-- Transparent-over-Hero -> Solid-White-on-Scroll Navigation -->
+  <header class="lp-nav" id="lp-nav">
+    <div class="lp-wrap lp-nav-inner">
+      <a class="lp-brand" href="#utama" aria-label="TK Telkom Mojokerto">
+        <span class="lp-brand-logo-wrap">
+          <img src="assets/logo.png" alt="Logo TK Telkom Mojokerto">
+        </span>
+        <span class="lp-brand-name">TK Telkom Mojokerto</span>
+      </a>
+
+      <nav class="lp-links" aria-label="Navigasi halaman">
+        <a href="#utama" class="is-active">Beranda</a>
+        <a href="#pratinjau">Pratinjau</a>
+        <a href="#peran">Peran</a>
+        <a href="#alur">Alur</a>
+        <a href="#aspek">Tujuh Aspek</a>
+      </nav>
+
+      <div class="lp-nav-actions">
+        <a class="lp-nav-textlink" href="daftar.html">Daftar</a>
+        <a class="btn lp-nav-cta" href="login.html" data-primary-auth>Masuk</a>
+        <button type="button" class="icon-btn lp-menu-toggle" id="lp-menu-btn" aria-label="Buka menu navigasi" aria-controls="lp-mobile-sheet" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
-    </form>
-  </section>
+    </div>
+    <div class="lp-scroll-progress" id="lp-scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Mobile Menu Sheet -->
+  <div class="lp-mobile-sheet" id="lp-mobile-sheet" hidden>
+    <nav class="lp-mobile-links" aria-label="Navigasi seluler">
+      <a href="#utama">Beranda</a>
+      <a href="#pratinjau">Pratinjau langsung</a>
+      <a href="#peran">Empat peran pengguna</a>
+      <a href="#alur">Alur verifikasi mutu</a>
+      <a href="#aspek">Tujuh aspek & rapor</a>
+      <a href="#perangkat">Desktop & ponsel</a>
+    </nav>
+    <div class="lp-mobile-cta">
+      <a class="btn" href="login.html" data-primary-auth>Masuk Sekarang</a>
+      <a class="btn ghost" href="daftar.html">Daftar akun baru</a>
+    </div>
+  </div>
+
+  <main id="utama">
+    <!-- Section 1: Modulin-Inspired Full-Bleed Telkom Crimson Illustrated Hero -->
+    <section class="lp-hero" aria-labelledby="hero-heading">
+      <div class="lp-hero-bg" aria-hidden="true">
+        <div class="lp-hero-wave"></div>
+        <!-- Subtle kindergarten educational line-art doodles -->
+        <svg class="lp-hero-doodles" viewBox="0 0 1440 820" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid slice">
+          <g transform="translate(88 125) rotate(-14)"><g class="doodle-bob a">
+            <path d="M0 10c14-7 28-7 40 0v38c-12-7-26-7-40 0Z"/><path d="M40 10c14-7 28-7 40 0v38c-12-7-26-7-40 0Z"/>
+          </g></g>
+          <g transform="translate(640 130) rotate(12)"><g class="doodle-bob b">
+            <path d="M18 0 23 13 37 14 26 23 29 37 18 29 7 37 10 23 0 14 14 13Z"/>
+          </g></g>
+          <g transform="translate(560 560) rotate(-10)"><g class="doodle-bob a">
+            <path d="M0 10c14-7 28-7 40 0v36c-12-7-26-7-40 0Z"/><path d="M40 10c14-7 28-7 40 0v36c-12-7-26-7-40 0Z"/>
+          </g></g>
+          <g transform="translate(765 110) rotate(-25)"><g class="doodle-bob b">
+            <rect x="0" y="0" width="12" height="58" rx="3"/><path d="M0 46h12M2 58l4 10 4-10"/>
+          </g></g>
+          <g transform="translate(1240 140) rotate(18)"><g class="doodle-bob a">
+            <circle cx="24" cy="24" r="14"/><path d="M24 2v5M24 41v5M2 24h5M41 24h5M8 8l4 4M36 36l4 4M40 8l-4 4M12 36l-4 4"/>
+          </g></g>
+          <g transform="translate(490 320) rotate(8)"><g class="doodle-bob b">
+            <circle cx="14" cy="14" r="10"/><circle cx="48" cy="26" r="8"/><circle cx="26" cy="52" r="7"/><path d="M23 18l17 6M19 23l5 22"/>
+          </g></g>
+          <g transform="translate(1310 380) rotate(-18)"><g class="doodle-bob a">
+            <rect x="0" y="0" width="12" height="56" rx="3"/><path d="M0 44h12M2 56l4 10 4-10"/>
+          </g></g>
+          <g transform="translate(115 620) rotate(10)"><g class="doodle-bob b">
+            <rect x="0" y="0" width="38" height="38" rx="7"/><path d="M12 27 19 10l7 17M14 22h10"/>
+          </g></g>
+        </svg>
+        <!-- Subtle corner botanical leaves -->
+        <svg class="lp-hero-leaf-left" viewBox="0 0 200 180" fill="currentColor">
+          <path d="M-10 180C20 110 70 72 155 48C138 118 85 162 10 180Z"/>
+          <path d="M40 180C68 134 115 112 185 110C156 156 112 178 40 180Z" opacity="0.65"/>
+        </svg>
+        <svg class="lp-hero-leaf-right" viewBox="0 0 200 180" fill="currentColor">
+          <path d="M-10 180C20 110 70 72 155 48C138 118 85 162 10 180Z"/>
+          <path d="M40 180C68 134 115 112 185 110C156 156 112 178 40 180Z" opacity="0.65"/>
+        </svg>
+      </div>
+
+      <div class="lp-wrap lp-hero-grid">
+        <div class="lp-hero-copy">
+          <h1 id="hero-heading">
+            Pantau
+            <span class="hero-type-line"><span id="hero-typed">Tumbuh Kembang</span><span class="hero-cursor" aria-hidden="true">|</span></span>
+            Lebih Dekat.
+          </h1>
+
+          <p class="lp-hero-lead">
+            Monitoring perkembangan tujuh aspek, absensi harian, dan portofolio karya murid TK Telkom Mojokerto. Terhubung rapi antara guru, kepala sekolah, dan orang tua.
+          </p>
+
+          <div class="lp-hero-actions">
+            <a class="btn btn-hero-white" href="login.html" data-primary-auth>
+              <span>Masuk Sekarang</span>
+              <span class="ic hero-arrow" style="width:18px;height:18px" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+            <a class="btn btn-hero-outline" href="#pratinjau">
+              <span class="ic" style="width:18px;height:18px" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h4.5"/></svg>
+              </span>
+              <span>Lihat Pratinjau</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lp-hero-art">
+          <picture>
+            <source srcset="assets/hero-tk.webp" type="image/webp">
+            <img src="assets/hero-tk.png" alt="Ilustrasi guru TK Telkom Mojokerto membawa tablet bersama orang tua dan murid yang menunjukkan karya gambar" width="960" height="827" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Dedicated Live Interactive Product Preview -->
+    <section class="lp-section" id="pratinjau" aria-labelledby="pratinjau-heading">
+      <div class="lp-wrap">
+        <div class="lp-section-head">
+          <h2 id="pratinjau-heading">Coba tampilan aplikasi secara langsung.</h2>
+          <p>Pilih tab di bawah untuk mencoba beranda orang tua, pencatatan absensi harian guru satu ketukan, hingga grafik rapor semester skala 1 sampai 10.</p>
+        </div>
+
+        <div class="app-stage">
+          <div class="app-frame" aria-label="Pratinjau langsung antarmuka portal TK Telkom Mojokerto">
+            <div class="app-frame-bar">
+              <div class="app-frame-title">
+                <span class="app-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>TK Telkom Mojokerto · Portal Monitoring</span>
+              </div>
+              <div class="app-frame-tabs" id="hero-frame-tabs" role="tablist" aria-label="Pilih contoh tampilan aplikasi">
+                <button type="button" class="app-frame-tab" role="tab" aria-selected="true" data-hero-tab="ortu">Orang Tua</button>
+                <button type="button" class="app-frame-tab" role="tab" aria-selected="false" data-hero-tab="absensi">Absensi Guru</button>
+                <button type="button" class="app-frame-tab" role="tab" aria-selected="false" data-hero-tab="rapor">Rapor Semester</button>
+              </div>
+            </div>
+            <div class="app-frame-stage" id="hero-frame-stage"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Role Explorer (Asymmetric 4:8 on Soft Rose-Stone) -->
+    <section class="lp-section is-stone" id="peran" aria-labelledby="peran-heading">
+      <div class="lp-wrap">
+        <div class="lp-section-head">
+          <h2 id="peran-heading">Satu sistem dengan ruang kerja khusus untuk setiap peran.</h2>
+          <p>Hak akses, menu, dan data menyesuaikan tanggung jawab guru, orang tua, kepala sekolah, dan admin secara otomatis.</p>
+        </div>
+
+        <div class="role-explorer">
+          <div class="role-nav" id="role-nav" role="tablist" aria-label="Pilih peran pengguna">
+            <button type="button" class="role-item-btn" role="tab" aria-selected="true" data-role-tab="guru">
+              <b>Guru Kelas</b>
+              <span>Absensi massal, observasi 7 aspek, karya, dan rapor semester</span>
+            </button>
+            <button type="button" class="role-item-btn" role="tab" aria-selected="false" data-role-tab="ortu">
+              <b>Orang Tua / Wali</b>
+              <span>Kartu identitas anak, kehadiran, galeri karya, dan rapor PDF</span>
+            </button>
+            <button type="button" class="role-item-btn" role="tab" aria-selected="false" data-role-tab="kepsek">
+              <b>Kepala Sekolah</b>
+              <span>Verifikasi catatan, tinjauan rapor berdampingan, dan rekap sekolah</span>
+            </button>
+            <button type="button" class="role-item-btn" role="tab" aria-selected="false" data-role-tab="admin">
+              <b>Admin Sekolah</b>
+              <span>Persetujuan akun baru, data induk siswa, dan tautan wali</span>
+            </button>
+          </div>
+
+          <div class="role-detail-panel" id="role-detail-panel" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Semantic 4-Step Verification Rail -->
+    <section class="lp-section" id="alur" aria-labelledby="alur-heading">
+      <div class="lp-wrap">
+        <div class="lp-section-head">
+          <h2 id="alur-heading">Setiap catatan diperiksa sebelum sampai ke orang tua.</h2>
+          <p>Alur verifikasi berjenjang memastikan catatan perkembangan, dokumentasi karya, dan laporan semester akurat serta rapi.</p>
+        </div>
+
+        <div class="flow-rail">
+          <article class="flow-step">
+            <div class="flow-step-top">
+              <span class="flow-num">01</span>
+              <span class="badge b-neutral">Draft</span>
+            </div>
+            <h3>Guru mencatat & menyusun</h3>
+            <p>Guru kelas mencatat kehadiran harian, observasi tujuh aspek, unggahan karya, dan nilai rapor semester 1 hingga 10.</p>
+          </article>
+
+          <article class="flow-step">
+            <div class="flow-step-top">
+              <span class="flow-num">02</span>
+              <span class="badge b-pending">Menunggu</span>
+            </div>
+            <h3>Pengajuan verifikasi</h3>
+            <p>Catatan harian dan paket rapor kelas masuk ke antrean tinjauan Kepala Sekolah lengkap dengan tanggal pengajuan.</p>
+          </article>
+
+          <article class="flow-step">
+            <div class="flow-step-top">
+              <span class="flow-num">03</span>
+              <span class="badge b-revision">Perlu revisi</span>
+            </div>
+            <h3>Tinjauan mutu sekolah</h3>
+            <p>Kepala Sekolah meninjau kelengkapan data. Bila perlu perbaikan, catatan revisi kembali langsung ke guru pengampu.</p>
+          </article>
+
+          <article class="flow-step">
+            <div class="flow-step-top">
+              <span class="flow-num">04</span>
+              <span class="badge b-approved">Disetujui</span>
+            </div>
+            <h3>Terbit bagi orang tua</h3>
+            <p>Catatan, portofolio, dan rapor yang disetujui terkunci rapi serta langsung bisa dilihat dan dicetak PDF oleh orang tua.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive 7-Aspect Explorer + Report Card Chart -->
+    <section class="lp-section is-sun" id="aspek" aria-labelledby="aspek-heading">
+      <div class="lp-wrap">
+        <div class="lp-section-head">
+          <h2 id="aspek-heading">Tujuh aspek perkembangan anak dinilai terukur pada skala 1 hingga 10.</h2>
+          <p>Pilih salah satu aspek di bawah untuk melihat contoh catatan pengamatan dan posisi nilainya pada grafik rapor semester.</p>
+        </div>
+
+        <div class="aspect-explorer">
+          <div class="aspect-ledger" id="aspect-ledger" role="tablist" aria-label="Pilih aspek perkembangan"></div>
+
+          <div class="aspect-sheet">
+            <div class="card-head">
+              <div>
+                <h3 style="font-size:1.0625rem">Grafik capaian rapor semester</h3>
+                <span class="meta">TK Telkom Mojokerto · Siap cetak A4 / PDF</span>
+              </div>
+              <span class="badge b-approved">Terverifikasi</span>
+            </div>
+
+            <div id="aspect-chart-host"></div>
+
+            <div class="aspect-note-box" id="aspect-note-box"></div>
+
+            <div class="rubric-row" id="rubric-row" aria-label="Panduan skala penilaian">
+              <div class="rubric-cell" data-band="1"><b>1–3</b><span>Perlu stimulasi</span></div>
+              <div class="rubric-cell" data-band="2"><b>4–6</b><span>Mulai berkembang</span></div>
+              <div class="rubric-cell" data-band="3"><b>7–8</b><span>Sesuai harapan</span></div>
+              <div class="rubric-cell" data-band="4"><b>9–10</b><span>Sangat baik</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Dual-Device Desktop + Mobile Craft Showcase -->
+    <section class="lp-section is-plum" id="perangkat" aria-labelledby="perangkat-heading">
+      <div class="lp-wrap">
+        <div class="lp-section-head">
+          <h2 id="perangkat-heading">Nyaman di laptop guru, ringkas di genggaman ponsel orang tua.</h2>
+          <p>Tata letak menyesuaikan perangkat tanpa memotong fungsi: panel tinjauan dua kolom di layar meja dan navigasi bawah satu tangan di ponsel.</p>
+        </div>
+
+        <div class="device-stage">
+          <div class="desktop-mockup" aria-label="Ilustrasi tampilan desktop Kepala Sekolah">
+            <div class="app-frame-bar">
+              <div class="app-frame-title">
+                <span class="app-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>Tampilan desktop · Verifikasi Kepala Sekolah</span>
+              </div>
+              <span class="meta">1440px</span>
+            </div>
+            <div class="desktop-mockup-body">
+              <div class="desktop-mock-side" aria-hidden="true">
+                <img src="assets/logo.png" alt="" style="height:24px;margin-bottom:10px">
+                <div class="mock-nav-row">Beranda</div>
+                <div class="mock-nav-row">Data Siswa</div>
+                <div class="mock-nav-row">Perkembangan</div>
+                <div class="mock-nav-row">Portofolio</div>
+                <div class="mock-nav-row active">Verifikasi</div>
+                <div class="mock-nav-row">Laporan Umum</div>
+              </div>
+              <div class="desktop-mock-main">
+                <div class="card-head">
+                  <b style="font-family:var(--font-display);font-size:16px">Verifikasi laporan semester</b>
+                  <span class="badge b-pending">2 menunggu</span>
+                </div>
+                <div class="two" style="gap:12px">
+                  <div class="card" style="padding:14px;gap:8px;border-color:var(--brand-primary);background:var(--brand-tint)">
+                    <div class="student-cell"><span class="student-avatar sm">A</span><div><b style="font-size:13.5px">Aisyah Putri</b><div class="meta">TK A · Ganjil</div></div></div>
+                    <span class="badge b-pending">Menunggu</span>
+                  </div>
+                  <div class="card" style="padding:14px;gap:8px">
+                    <div class="student-cell"><span class="student-avatar sm">B</span><div><b style="font-size:13.5px">Bima Pratama</b><div class="meta">TK A · Ganjil</div></div></div>
+                    <span class="badge b-approved">Disetujui</span>
+                  </div>
+                </div>
+                <div class="card" style="padding:14px;gap:10px;border-top:3px solid var(--brand-primary)">
+                  <div class="card-head"><b style="font-size:13.5px">Keputusan Kepala Sekolah</b><div class="actions"><span class="btn danger sm" style="min-height:30px;padding:4px 10px;pointer-events:none">Minta revisi</span><span class="btn sm" style="min-height:30px;padding:4px 10px;pointer-events:none">Setujui</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-mockup" aria-label="Ilustrasi tampilan ponsel Orang Tua">
+            <div class="phone-mock-top">
+              <img src="assets/logo.png" alt="" style="height:20px">
+              <span>Beranda Orang Tua</span>
+              <span class="student-avatar sm" style="width:24px;height:24px;flex-basis:24px;font-size:11px">I</span>
+            </div>
+            <div class="phone-mock-body">
+              <div class="card" style="padding:12px;gap:8px;border-top:3px solid var(--brand-primary)">
+                <div class="student-cell">
+                  <span class="student-avatar sm">A</span>
+                  <div><b style="font-size:13.5px">Aisyah Putri</b><div class="meta">TK A · NIS 1001</div></div>
+                </div>
+                <span class="badge b-approved" style="width:max-content">Hadir hari ini</span>
+              </div>
+              <div class="card" style="padding:12px;gap:6px">
+                <span class="aspect-tag" style="--asp-color:var(--aspect-motorik-halus);--asp-bg:var(--aspect-motorik-halus-bg);width:max-content"><span class="aspect-dot"></span>Motorik Halus</span>
+                <p style="font-size:12.5px;color:var(--ink-secondary);line-height:1.45">Menggunting mengikuti garis lurus dengan rapi saat kegiatan kelas.</p>
+              </div>
+            </div>
+            <div class="phone-mock-bnav" aria-hidden="true">
+              <span class="active">Beranda</span>
+              <span>Catatan</span>
+              <span>Karya</span>
+              <span>Rapor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Section 7: Rich Telkom Crimson Close + Deep Charcoal Footer -->
+  <footer class="lp-closing">
+    <div class="lp-close-band">
+      <div class="lp-wrap lp-close-top">
+        <div class="lp-close-copy">
+          <h2>Mulai pantau tumbuh kembang murid TK Telkom Mojokerto.</h2>
+          <p>Masuk menggunakan akun sekolah Anda atau coba seluruh alur empat peran dengan akun demo yang tersedia di halaman masuk.</p>
+        </div>
+        <div class="lp-close-actions">
+          <a class="btn btn-white-primary" href="login.html" data-primary-auth>Masuk Sekarang</a>
+          <a class="btn btn-dark-ghost" href="daftar.html">Daftar akun baru</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-wrap">
+      <div class="lp-footer-grid">
+        <div>
+          <span class="lp-footer-logo">
+            <img src="assets/logo.png" alt="Logo TK Telkom Mojokerto">
+          </span>
+          <p style="color:rgba(248,247,244,0.68);font-size:14px;max-width:34ch">
+            Sistem monitoring perkembangan anak, absensi harian, portofolio karya, dan laporan semester TK Telkom Mojokerto.
+          </p>
+        </div>
+
+        <div class="lp-footer-col">
+          <h3>Navigasi</h3>
+          <a href="#pratinjau">Pratinjau langsung</a>
+          <a href="#peran">Peran pengguna</a>
+          <a href="#alur">Alur verifikasi</a>
+          <a href="#aspek">Tujuh aspek PAUD</a>
+        </div>
+
+        <div class="lp-footer-col">
+          <h3>Akses portal</h3>
+          <a href="login.html">Masuk Akun</a>
+          <a href="daftar.html">Daftar akun baru</a>
+          <a href="#perangkat">Desktop & ponsel</a>
+        </div>
+      </div>
+
+      <div class="lp-footer-bottom">
+        <span>TK Telkom Mojokerto · 2026</span>
+        <span>Portal monitoring perkembangan & portofolio murid</span>
+      </div>
+    </div>
+  </footer>
+
   <script src="js/data.js"></script>
-  <script src="js/login.js"></script>
+  <script src="js/landing.js"></script>
 </body>
 </html>
