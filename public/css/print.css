@@ -1,0 +1,459 @@
+/* ==========================================================================
+   TK Telkom Mojokerto — Official A4 Print Stylesheet (Rapor Semester & Laporan Umum)
+   Menghilangkan celah kosong pagination (CSS Grid + break-inside pada container besar),
+   menjaga warna grafis/badge, dan memulihkan tabel A4 di lebar cetak portrait.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #1C1917 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Sembunyikan seluruh elemen navigasi & kontrol layar */
+  #sidebar,
+  .topbar,
+  #bottom-nav,
+  .drawer-scrim,
+  #modal-root,
+  #toast,
+  .skip-link,
+  .no-print,
+  .toolbar,
+  .tabs,
+  .review-sidebar,
+  .review-decision-bar {
+    display: none !important;
+  }
+
+  /* Ubah container utama dari CSS Grid menjadi Block agar pagination browser tidak menciptakan celah kosong */
+  #app,
+  .main,
+  #content,
+  #report-content,
+  #parent-report-view,
+  #hasil,
+  .review-workspace,
+  .report-card,
+  .report-section,
+  .report-student-box,
+  .feed,
+  .report-timeline,
+  .report-works-list {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  #content {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .card,
+  .table-wrap,
+  .metric-ledger {
+    border-color: #DCD7D0 !important;
+  }
+
+  /* === Lembar Rapor Semester (.report-card) === */
+  .report-card {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  /* Kop Surat Resmi */
+  .report-letterhead {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 0 10px !important;
+    margin: 0 0 12px !important;
+    border-bottom: 2px solid var(--brand-primary) !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-letterhead img {
+    height: 36px !important;
+    width: auto;
+  }
+
+  .report-letterhead h2 {
+    font-size: 14pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .report-letterhead p {
+    font-size: 9.5pt !important;
+  }
+
+  /* Identitas & Profil Murid */
+  .report-student-box {
+    margin: 0 0 12px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-student-box > .student-cell {
+    margin-bottom: 8px !important;
+  }
+
+  .report-student-box .student-avatar.lg {
+    width: 46px !important;
+    height: 46px !important;
+    flex-basis: 46px !important;
+    font-size: 1.05rem !important;
+  }
+
+  .report-student-box h3 {
+    font-size: 12pt !important;
+  }
+
+  .report-profile-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+    background: #FAF8F6 !important;
+    border: 1px solid #E3DDD7 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-profile-grid span {
+    font-size: 8.5pt !important;
+  }
+
+  .report-profile-grid b {
+    font-size: 9.5pt !important;
+  }
+
+  /* Section Rapor: DILARANG break-inside: avoid pada section utuh agar tidak menyisakan ruang kosong besar! */
+  .report-section {
+    padding-top: 10px !important;
+    margin-top: 12px !important;
+    border-top: 1px solid #E3DDD7 !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .report-section-head,
+  .report-section > h3 {
+    margin-bottom: 8px !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .report-section h3 {
+    font-size: 11pt !important;
+    color: #1C1917 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .report-section-head p {
+    font-size: 9pt !important;
+    margin-top: 2px !important;
+  }
+
+  .measure {
+    max-width: none !important;
+  }
+
+  /* Section 1: Ringkasan Kehadiran Kompak */
+  .donut-wrap {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 18px !important;
+    padding: 8px 12px !important;
+    border-radius: 8px;
+    background: #FAF8F6 !important;
+    border: 1px solid #E3DDD7 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .donut-svg-box {
+    width: 108px !important;
+    height: 108px !important;
+  }
+
+  .donut-center b {
+    font-size: 1.15rem !important;
+  }
+
+  .donut-center span {
+    font-size: 8.5pt !important;
+  }
+
+  .legend {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px 22px !important;
+  }
+
+  .legend-row {
+    font-size: 9.5pt !important;
+  }
+
+  /* Section 2: Matriks 7 Aspek Bergaya Tabel Rapor Ringkas + Grafik */
+  .score-matrix {
+    display: block !important;
+    border: 1px solid #DCD7D0 !important;
+    border-radius: 8px !important;
+    margin-bottom: 10px !important;
+    background: #FFFFFF !important;
+  }
+
+  .score-row {
+    display: block !important;
+    padding: 5px 11px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #EAE5E0 !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .score-row:first-child {
+    border-radius: 7px 7px 0 0 !important;
+  }
+
+  .score-row:nth-child(even) {
+    background: #FAF8F6 !important;
+  }
+
+  .score-row:last-child {
+    border-bottom: 0 !important;
+    border-radius: 0 0 7px 7px !important;
+  }
+
+  .score-row-top {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9.5pt !important;
+  }
+
+  .score-row-top .meta {
+    font-size: 8.8pt !important;
+  }
+
+  .report-chart-wrap {
+    padding: 8px 12px 6px !important;
+    border-radius: 8px !important;
+    border: 1px solid #DCD7D0 !important;
+    background: #FAF8F6 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-chart-wrap .card-head {
+    margin-bottom: 4px !important;
+  }
+
+  .report-chart-scroll {
+    overflow: visible !important;
+  }
+
+  .report-chart {
+    display: block !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+  }
+
+  /* Section 3: Catatan Perkembangan */
+  .feed-item {
+    display: block !important;
+    padding: 7px 0 !important;
+    border-bottom: 1px solid #E8E3DD !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .feed-item:first-child {
+    padding-top: 0 !important;
+  }
+
+  .feed-item:last-child {
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  .feed-item .feed-top {
+    margin-bottom: 3px !important;
+  }
+
+  .feed-item p {
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Section 4: Kegiatan & Portofolio */
+  .report-timeline {
+    border-left: 2px solid #DCD7D0 !important;
+    margin-left: 6px !important;
+    padding-left: 14px !important;
+  }
+
+  .report-timeline-item {
+    position: relative;
+    margin-bottom: 10px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-timeline-item:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .report-timeline-item::before {
+    left: -19px !important;
+    top: 5px !important;
+    width: 8px !important;
+    height: 8px !important;
+    box-shadow: none !important;
+  }
+
+  .report-works-list {
+    margin-top: 6px !important;
+  }
+
+  .report-work-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin-bottom: 8px !important;
+    padding: 6px 8px;
+    border: 1px solid #E5E0DA;
+    border-radius: 6px;
+    background: #FAF8F6 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-work-item:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .report-media {
+    width: 120px !important;
+    flex-shrink: 0;
+  }
+
+  /* === Pemulihan Tabel & Metric Ledger untuk Laporan Umum (laporan.html) ===
+     Mencegah media query mobile (max-width: 767px) mengubah tabel A4 menjadi kartu */
+  .metric-ledger {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    margin-bottom: 14px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .metric-cell {
+    padding: 10px 12px !important;
+    border-right: 1px solid #DCD7D0 !important;
+    border-bottom: 0 !important;
+  }
+
+  .metric-cell:last-child {
+    border-right: 0 !important;
+  }
+
+  .metric-value {
+    font-size: 16pt !important;
+  }
+
+  .table-wrap.has-cards {
+    background: #FFFFFF !important;
+    border: 1px solid #DCD7D0 !important;
+    border-radius: 8px !important;
+    overflow: visible !important;
+    margin-bottom: 14px !important;
+  }
+
+  .r-table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .r-table thead {
+    display: table-header-group !important;
+  }
+
+  .r-table tbody {
+    display: table-row-group !important;
+  }
+
+  .r-table tr {
+    display: table-row !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .r-table th {
+    padding: 7px 10px !important;
+    background: #F4EFEA !important;
+    border-bottom: 1px solid #DCD7D0 !important;
+    font-size: 9pt !important;
+    text-align: left !important;
+  }
+
+  .r-table td,
+  .r-table td.cell-primary {
+    display: table-cell !important;
+    padding: 7px 10px !important;
+    border-bottom: 1px solid #EAE5E0 !important;
+    text-align: left !important;
+    font-size: 9.2pt !important;
+    vertical-align: top !important;
+  }
+
+  .r-table td[data-label]::before {
+    display: none !important;
+  }
+
+  .r-table tbody tr:last-child td {
+    border-bottom: 0 !important;
+  }
+}
